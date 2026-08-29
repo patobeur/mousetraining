@@ -1,39 +1,20 @@
 <div align="center">
 
 # 🎯 MouseAim Pro
+
 ### Aim Trainer & Télémétrie Souris 100% Autonome
 
-[![Lancer la Démo](https://img.shields.io/badge/🎮%20LANCER%20L'ENTRAÎNEMENT-CLIQUEZ%20ICI-00f0ff?style=for-the-badge&logoColor=08090e)](https://patobeur.github.io/mousetraining/)
 [![GitHub Pages](https://img.shields.io/badge/Démo%20en%20Ligne-GitHub%20Pages-2ea44f?style=for-the-badge&logo=github)](https://patobeur.github.io/mousetraining/)
 
 [![Version](https://img.shields.io/badge/Version-1.1-00f0ff?style=flat-square)](https://patobeur.github.io/mousetraining/)
-[![Performance](https://img.shields.io/badge/PageSpeed-100%2F100-brightgreen?style=flat-square)](https://patobeur.github.io/mousetraining/)
-[![Security](https://img.shields.io/badge/Mozilla%20Observatory-Grade%20A+-2d7a4a?style=flat-square)](https://patobeur.github.io/mousetraining/)
-[![Dependencies](https://img.shields.io/badge/Dépendances-0%20CDN%20(100%25%20Local)-blueviolet?style=flat-square)](https://patobeur.github.io/mousetraining/)
-[![Web Audio](https://img.shields.io/badge/Audio-Procédural%20Web%20Audio-ff007b?style=flat-square)](https://patobeur.github.io/mousetraining/)
 
 <br/>
-
-<a href="https://patobeur.github.io/mousetraining/">
-  <img src="assets/og-image.jpg" alt="MouseAim Pro - Stand de tir et télémétrie en ligne" width="100%" />
-</a>
-
-<p align="center">
-  <em>👆 Cliquez sur l'image ou sur le bouton pour tester directement dans votre navigateur.</em>
-</p>
 
 </div>
 
 ---
 
 Une application web d'entraînement au tir et d'analyse biomécanique des mouvements de souris, **100% autonome** (zéro CDN, zéro police externe, zéro fichier audio externe).
-
-Conçue pour être déployée facilement sur :
-
-- **GitHub Pages** : [https://patobeur.github.io/mousetraining/](https://patobeur.github.io/mousetraining/)
-- Ou servie localement par un serveur HTTP. Les modules JavaScript natifs nécessitent un contexte HTTP (`http://localhost` ou GitHub Pages).
-
----
 
 ## 🚀 Fonctionnalités Clés
 
@@ -68,33 +49,6 @@ Conçue pour être déployée facilement sur :
 - **Profils de réglage :** Étiquettes locales pour comparer séparément des essais Windows, Linux ou logiciel constructeur sans prétendre modifier ces réglages.
 
 > **Unité de mesure :** l’application utilise directement les pixels rapportés par le navigateur. Elle ne modifie pas les réglages de la souris, du système ou du logiciel constructeur.
-
----
-
-## 📂 Déploiement
-
-### Déploiement sur GitHub Pages :
-
-1. Créez un dépôt GitHub nommé `mousetraining`.
-2. Poussez tous les fichiers du dossier :
-   ```bash
-   git init
-   git add .
-   git commit -m "feat: initial commit mouseaim pro"
-   git branch -M main
-   git remote add origin https://github.com/patobeur/mousetraining.git
-   git push -u origin main
-   ```
-3. Dans GitHub : **Settings > Pages > Branch: `main` > Save**.
-4. Votre application sera accessible sur `https://patobeur.github.io/mousetraining/`.
-
-### Déploiement sur Hostinger :
-
-1. Connectez-vous au panneau Hostinger (hPanel ou FTP).
-2. Déposez l'ensemble des fichiers dans le dossier public ciblé (ex: `public_html/patobeur/games/mousetraining/`).
-3. Le fichier `.htaccess` fournit une base d'en-têtes de sécurité. Vérifiez-les sur le domaine HTTPS final, en particulier HSTS qui s'applique au nom d'hôte entier.
-
----
 
 ## 🔒 Conformité & Sécurité
 
