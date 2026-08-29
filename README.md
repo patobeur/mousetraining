@@ -1,11 +1,37 @@
-# 🎯 MouseAim Pro — Aim Trainer & Télémétrie Souris 100% Autonome
+<div align="center">
+
+# 🎯 MouseAim Pro
+### Aim Trainer & Télémétrie Souris 100% Autonome
+
+[![Lancer la Démo](https://img.shields.io/badge/🎮%20LANCER%20L'ENTRAÎNEMENT-CLIQUEZ%20ICI-00f0ff?style=for-the-badge&logoColor=08090e)](https://patobeur.github.io/mousetraining/)
+[![GitHub Pages](https://img.shields.io/badge/Démo%20en%20Ligne-GitHub%20Pages-2ea44f?style=for-the-badge&logo=github)](https://patobeur.github.io/mousetraining/)
+
+[![Version](https://img.shields.io/badge/Version-1.1-00f0ff?style=flat-square)](https://patobeur.github.io/mousetraining/)
+[![Performance](https://img.shields.io/badge/PageSpeed-100%2F100-brightgreen?style=flat-square)](https://patobeur.github.io/mousetraining/)
+[![Security](https://img.shields.io/badge/Mozilla%20Observatory-Grade%20A+-2d7a4a?style=flat-square)](https://patobeur.github.io/mousetraining/)
+[![Dependencies](https://img.shields.io/badge/Dépendances-0%20CDN%20(100%25%20Local)-blueviolet?style=flat-square)](https://patobeur.github.io/mousetraining/)
+[![Web Audio](https://img.shields.io/badge/Audio-Procédural%20Web%20Audio-ff007b?style=flat-square)](https://patobeur.github.io/mousetraining/)
+
+<br/>
+
+<a href="https://patobeur.github.io/mousetraining/">
+  <img src="assets/og-image.jpg" alt="MouseAim Pro - Stand de tir et télémétrie en ligne" width="100%" />
+</a>
+
+<p align="center">
+  <em>👆 Cliquez sur l'image ou sur le bouton pour tester directement dans votre navigateur.</em>
+</p>
+
+</div>
+
+---
 
 Une application web d'entraînement au tir et d'analyse biomécanique des mouvements de souris, **100% autonome** (zéro CDN, zéro police externe, zéro fichier audio externe).
 
 Conçue pour être déployée facilement sur :
 
-- **GitHub Pages** (ex: `https://patobeur.github.io/mousetraining`)
-- Ou servie localement par un petit serveur HTTP. Les modules JavaScript ne sont pas garantis de fonctionner en ouverture directe `file:///`.
+- **GitHub Pages** : [https://patobeur.github.io/mousetraining/](https://patobeur.github.io/mousetraining/)
+- Ou servie localement par un serveur HTTP. Les modules JavaScript natifs nécessitent un contexte HTTP (`http://localhost` ou GitHub Pages).
 
 ---
 
