@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <radialGradient id="crossGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#00f0ff" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#00f0ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00f0ff"/>
+      <stop offset="50%" stop-color="#7000ff"/>
+      <stop offset="100%" stop-color="#ff007b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="50" cy="50" r="46" fill="#090a0f" stroke="url(#ringGrad)" stroke-width="3"/>
+  <circle cx="50" cy="50" r="30" fill="none" stroke="#00f0ff" stroke-width="1.5" stroke-dasharray="4,4" opacity="0.6"/>
+  <circle cx="50" cy="50" r="16" fill="url(#crossGlow)"/>
+  <circle cx="50" cy="50" r="6" fill="#ff007b"/>
+  <!-- Crosshair lines -->
+  <line x1="50" y1="8" x2="50" y2="24" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="50" y1="76" x2="50" y2="92" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="8" y1="50" x2="24" y2="50" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+  <line x1="76" y1="50" x2="92" y2="50" stroke="#00f0ff" stroke-width="2.5" stroke-linecap="round"/>
+  <!-- Center dot -->
+  <circle cx="50" cy="50" r="2" fill="#ffffff"/>
+</svg>

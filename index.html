@@ -1,0 +1,1294 @@
+<!doctype html>
+<html lang="fr" data-theme="light">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<meta
+			name="description"
+			content="Espace d'entraînement à la visée (Aim Trainer) et télémétrie de souris : distance en pixels, vitesse, temps de réaction et fluidité." />
+		<meta name="theme-color" content="#08090e" />
+		<title>MouseAim Pro — Aim Trainer & Télémétrie Souris</title>
+
+		<!-- Open Graph / Facebook / Discord / LinkedIn -->
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://patobeur.github.io/mousetraining/" />
+		<meta property="og:locale" content="fr_FR" />
+		<meta property="og:site_name" content="MouseAim Pro" />
+		<meta
+			property="og:title"
+			content="MouseAim Pro — Aim Trainer & Télémétrie Souris" />
+		<meta
+			property="og:description"
+			content="Espace d'entraînement à la visée (Aim Trainer) et télémétrie de souris en temps réel : distance en pixels, vitesse, temps de réaction et fluidité." />
+		<meta
+			property="og:image"
+			content="https://patobeur.github.io/mousetraining/assets/og-image.jpg" />
+		<meta
+			property="og:image:secure_url"
+			content="https://patobeur.github.io/mousetraining/assets/og-image.jpg" />
+		<meta property="og:image:type" content="image/jpeg" />
+		<meta property="og:image:width" content="1920" />
+		<meta property="og:image:height" content="1080" />
+		<meta
+			property="og:image:alt"
+			content="Interface MouseAim Pro - Aim Trainer et Télémétrie de Souris" />
+
+		<!-- Twitter Card -->
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:url" content="https://patobeur.github.io/mousetraining/" />
+		<meta
+			name="twitter:title"
+			content="MouseAim Pro — Aim Trainer & Télémétrie Souris" />
+		<meta
+			name="twitter:description"
+			content="Espace d'entraînement à la visée (Aim Trainer) et télémétrie de souris en temps réel : distance en pixels, vitesse, temps de réaction et fluidité." />
+		<meta
+			name="twitter:image"
+			content="https://patobeur.github.io/mousetraining/assets/og-image.jpg" />
+		<meta
+			name="twitter:image:alt"
+			content="Interface MouseAim Pro - Aim Trainer et Télémétrie de Souris" />
+
+		<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+		<link rel="manifest" href="manifest.json" />
+		<link rel="stylesheet" href="css/themes.css" />
+		<link rel="stylesheet" href="css/style.css" />
+		<link rel="stylesheet" href="css/session.css" />
+	</head>
+	<body data-game-state="idle" data-native-fullscreen="false">
+		<div class="app-layout">
+			<!-- Header -->
+			<header class="site-header">
+				<div class="brand-wrapper">
+					<svg
+						class="brand-icon"
+						viewBox="0 0 100 100"
+						width="38"
+						height="38"
+						aria-hidden="true">
+						<circle
+							cx="50"
+							cy="50"
+							r="46"
+							fill="var(--arena-bg)"
+							stroke="var(--primary)"
+							stroke-width="3" />
+						<circle
+							cx="50"
+							cy="50"
+							r="30"
+							fill="none"
+							stroke="var(--primary)"
+							stroke-width="1.5"
+							stroke-dasharray="4,4"
+							opacity="0.6" />
+						<circle cx="50" cy="50" r="8" fill="var(--secondary)" />
+						<line
+							x1="50"
+							y1="8"
+							x2="50"
+							y2="24"
+							stroke="var(--primary)"
+							stroke-width="2.5"
+							stroke-linecap="round" />
+						<line
+							x1="50"
+							y1="76"
+							x2="50"
+							y2="92"
+							stroke="var(--primary)"
+							stroke-width="2.5"
+							stroke-linecap="round" />
+						<line
+							x1="8"
+							y1="50"
+							x2="24"
+							y2="50"
+							stroke="var(--primary)"
+							stroke-width="2.5"
+							stroke-linecap="round" />
+						<line
+							x1="76"
+							y1="50"
+							x2="92"
+							y2="50"
+							stroke="var(--primary)"
+							stroke-width="2.5"
+							stroke-linecap="round" />
+					</svg>
+					<h1 class="brand-title"
+						>MouseAim Pro
+						<span class="brand-badge">Biométrie & Tir</span></h1
+					>
+				</div>
+
+				<nav
+					class="view-nav"
+					aria-label="Navigation principale"
+					role="tablist">
+					<button
+						type="button"
+						class="nav-tab active"
+						data-view="viewArena"
+						id="tabArena"
+						role="tab"
+						aria-controls="viewArena"
+						aria-selected="true"
+						aria-label="Stand de Tir">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true">
+							<circle cx="12" cy="12" r="10"></circle>
+							<line x1="22" y1="12" x2="18" y2="12"></line>
+							<line x1="6" y1="12" x2="2" y2="12"></line>
+							<line x1="12" y1="6" x2="12" y2="2"></line>
+							<line x1="12" y1="22" x2="12" y2="18"></line>
+						</svg>
+						<span class="nav-label">Stand de Tir</span>
+					</button>
+					<button
+						type="button"
+						class="nav-tab"
+						data-view="viewResults"
+						id="tabResults"
+						role="tab"
+						aria-controls="viewResults"
+						aria-selected="false"
+						aria-label="Télémétrie et bilan">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true">
+							<path d="M18 20V10"></path>
+							<path d="M12 20V4"></path>
+							<path d="M6 20v-6"></path>
+						</svg>
+						<span class="nav-label">Télémétrie & Bilan</span>
+					</button>
+					<button
+						type="button"
+						class="nav-tab"
+						data-view="viewSettings"
+						id="tabSettings"
+						role="tab"
+						aria-controls="viewSettings"
+						aria-selected="false"
+						aria-label="Viseur et audio">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true">
+							<circle cx="12" cy="12" r="3"></circle>
+							<path
+								d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+						</svg>
+						<span class="nav-label">Viseur & Audio</span>
+					</button>
+					<button
+						type="button"
+						class="nav-tab"
+						data-view="viewHistory"
+						id="tabHistory"
+						role="tab"
+						aria-controls="viewHistory"
+						aria-selected="false"
+						aria-label="Historique">
+						<svg
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true">
+							<path d="M3 12a9 9 0 1 0 3-6.7L3 8"></path>
+							<path d="M3 3v5h5"></path>
+							<path d="M12 7v5l3 2"></path>
+						</svg>
+						<span class="nav-label">Historique</span>
+					</button>
+				</nav>
+
+				<div class="header-controls">
+					<button
+						type="button"
+						class="btn btn-icon-only btn-sound"
+						id="btnMuteSound"
+						aria-label="Couper le son"
+						aria-pressed="false"
+						title="Couper le son">
+						<svg
+							class="sound-icon sound-icon-on"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true">
+							<polygon
+								points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+							<path
+								d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+						</svg>
+						<svg
+							class="sound-icon sound-icon-muted"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true">
+							<polygon
+								points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+							<line x1="23" y1="9" x2="17" y2="15"></line>
+							<line x1="17" y1="9" x2="23" y2="15"></line>
+						</svg>
+					</button>
+					<button
+						type="button"
+						class="btn btn-icon-only btn-fullscreen"
+						id="btnFullscreen"
+						aria-label="Activer le plein écran natif"
+						aria-pressed="false"
+						title="Plein écran natif">
+						<svg
+							class="fullscreen-icon fullscreen-icon-enter"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true">
+							<path
+								d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+						</svg>
+						<svg
+							class="fullscreen-icon fullscreen-icon-exit"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true">
+							<path
+								d="M8 3v3a2 2 0 0 1-2 2H3m13-5v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3m13 5v-3a2 2 0 0 1 2-2h3"></path>
+						</svg>
+					</button>
+				</div>
+			</header>
+
+			<!-- Main Content Area -->
+			<main class="main-view-container">
+				<!-- ========================================== -->
+				<!-- VIEW 1: STAND DE TIR (ARENA & DASHBOARD)    -->
+				<!-- ========================================== -->
+				<section
+					class="view-section active"
+					id="viewArena"
+					aria-labelledby="tabArena"
+					role="tabpanel">
+					<h2 class="sr-only" id="headingArena"
+						>Stand de tir interactif</h2
+					>
+
+					<div class="training-dashboard">
+						<!-- Left Configuration Sidebar -->
+						<aside
+							class="sidebar-panel"
+							aria-label="Paramètres de session">
+							<!-- Mode Selector Card -->
+							<div class="card">
+								<div class="card-header">
+									<span class="card-title">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true">
+											<circle cx="12" cy="12" r="10"></circle>
+											<path d="m4.93 4.93 4.24 4.24"></path>
+											<path d="m14.83 9.17 4.24-4.24"></path>
+											<path d="m14.83 14.83 4.24 4.24"></path>
+											<path d="m9.17 14.83-4.24 4.24"></path>
+										</svg>
+										Mode de tir
+									</span>
+								</div>
+								<div class="mode-grid">
+									<button
+										type="button"
+										class="mode-btn active"
+										data-mode="gridshot">
+										<span class="mode-btn-title">Gridshot</span>
+										<span class="mode-btn-desc"
+											>3 cibles instantanées (Flick)</span
+										>
+									</button>
+									<button
+										type="button"
+										class="mode-btn"
+										data-mode="tracking">
+										<span class="mode-btn-title">Tracking</span>
+										<span class="mode-btn-desc"
+											>Cible fluide et dynamique</span
+										>
+									</button>
+									<button
+										type="button"
+										class="mode-btn"
+										data-mode="reflex">
+										<span class="mode-btn-title">Reflex Pop</span>
+										<span class="mode-btn-desc"
+											>Cibles courtes (Réactivité ms)</span
+										>
+									</button>
+									<button
+										type="button"
+										class="mode-btn"
+										data-mode="microshot">
+										<span class="mode-btn-title">Micro-Shot</span>
+										<span class="mode-btn-desc"
+											>Petites cibles rapprochées</span
+										>
+									</button>
+									<button
+										type="button"
+										class="mode-btn mode-btn-wide"
+										data-mode="custom">
+										<span class="mode-btn-title">Personnalisé</span>
+										<span class="mode-btn-desc"
+											>Taille et nombre de cibles libres</span
+										>
+									</button>
+								</div>
+							</div>
+
+							<!-- Session Settings Card -->
+							<div class="card">
+								<div class="card-header">
+									<span class="card-title">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true">
+											<circle cx="12" cy="12" r="9"></circle>
+											<polyline points="12 7 12 12 15 14"></polyline>
+										</svg>
+										Session
+									</span>
+								</div>
+
+								<div class="form-group">
+									<label for="selectDuration" class="form-label"
+										>Durée de manche</label
+									>
+									<select id="selectDuration" class="form-select">
+										<option value="15">15 secondes (Sprint)</option>
+										<option value="30" selected
+											>30 secondes (Standard)</option
+										>
+										<option value="60"
+											>60 secondes (Endurance)</option
+										>
+									</select>
+								</div>
+
+								<div class="form-group">
+									<label for="inputSetupProfile" class="form-label">
+										Profil de réglage
+										<span class="label-hint"
+											>Étiquette comparative</span
+										>
+									</label>
+									<input
+										type="text"
+										id="inputSetupProfile"
+										class="form-input"
+										maxlength="32"
+										value="Réglage actuel"
+										autocomplete="off"
+										list="setupProfileSuggestions" />
+									<datalist id="setupProfileSuggestions"></datalist>
+									<span class="form-help"
+										>Ex. « Windows sans accélération ». Ce champ ne
+										modifie aucun réglage.</span
+									>
+								</div>
+							</div>
+
+							<!-- Custom Mode Settings (Hidden by default) -->
+							<div
+								class="card hidden"
+								id="customSettingsCard"
+								tabindex="-1">
+								<div class="card-header">
+									<span class="card-title"
+										>Options Personnalisées</span
+									>
+								</div>
+								<div class="form-group">
+									<label for="inputTargetSize" class="form-label">
+										Rayon de cible
+										<span class="label-hint" id="valTargetSize"
+											>28px</span
+										>
+									</label>
+									<select id="inputTargetSize" class="form-select">
+										<option value="12">12 px — Minuscule</option>
+										<option value="16">16 px — Très petite</option>
+										<option value="22">22 px — Petite</option>
+										<option value="28" selected
+											>28 px — Standard</option
+										>
+										<option value="38">38 px — Grande</option>
+										<option value="50">50 px — Très grande</option>
+									</select>
+								</div>
+								<div class="form-group">
+									<label for="inputTargetCount" class="form-label">
+										Nombre de cibles
+										<span class="label-hint" id="valTargetCount"
+											>3</span
+										>
+									</label>
+									<input
+										type="range"
+										id="inputTargetCount"
+										class="form-range"
+										min="1"
+										max="6"
+										value="3" />
+								</div>
+							</div>
+						</aside>
+
+						<!-- Right Area: Live HUD & Canvas Stage -->
+						<div class="arena-wrapper">
+							<!-- Real-time HUD -->
+							<div class="live-hud" aria-label="Métriques en direct">
+								<div class="hud-pill">
+									<span class="hud-label">Temps</span>
+									<span
+										class="hud-value highlight-primary"
+										id="hudTimer"
+										>30s</span
+									>
+								</div>
+								<div class="hud-pill">
+									<span class="hud-label">Score</span>
+									<span
+										class="hud-value highlight-secondary"
+										id="hudScore"
+										>0</span
+									>
+								</div>
+								<div class="hud-pill">
+									<span class="hud-label">Précision</span>
+									<span
+										class="hud-value highlight-green"
+										id="hudAccuracy"
+										>100%</span
+									>
+								</div>
+								<div class="hud-pill">
+									<span class="hud-label">Distance</span>
+									<span
+										class="hud-value highlight-yellow"
+										id="hudDistance"
+										>0 px</span
+									>
+								</div>
+								<div class="hud-pill">
+									<span class="hud-label">Vitesse souris</span>
+									<span class="hud-value" id="hudSpeed">0 px/s</span>
+								</div>
+								<div class="hud-pill">
+									<span class="hud-label">Combo</span>
+									<span
+										class="hud-value highlight-primary"
+										id="hudCombo"
+										>—</span
+									>
+								</div>
+							</div>
+
+							<!-- Canvas Stage Container -->
+							<div class="canvas-container" id="canvasStageContainer">
+								<canvas id="arenaCanvas" class="arena-canvas"></canvas>
+
+								<div
+									class="session-toolbar"
+									aria-label="Contrôles de session">
+									<button
+										type="button"
+										class="btn btn-icon-only btn-fullscreen"
+										id="btnSessionFullscreen"
+										aria-label="Activer le plein écran natif"
+										aria-pressed="false"
+										title="Plein écran natif">
+										<svg
+											class="fullscreen-icon fullscreen-icon-enter"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true">
+											<path
+												d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path>
+										</svg>
+										<svg
+											class="fullscreen-icon fullscreen-icon-exit"
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true">
+											<path
+												d="M8 3v3a2 2 0 0 1-2 2H3m13-5v3a2 2 0 0 0 2 2h3M8 21v-3a2 2 0 0 0-2-2H3m13 5v-3a2 2 0 0 1 2-2h3"></path>
+										</svg>
+									</button>
+									<button
+										type="button"
+										class="btn btn-danger"
+										id="btnAbortSession">
+										Interrompre <kbd>Échap</kbd>
+									</button>
+								</div>
+
+								<!-- Ready / Game Over Overlay -->
+								<div class="arena-overlay" id="arenaOverlay">
+									<h3 class="overlay-title" id="overlayTitle"
+										>Prêt à viser ?</h3
+									>
+									<p class="overlay-subtitle" id="overlaySubtitle">
+										Cliquez ci-dessous ou appuyez sur
+										<kbd>Espace</kbd> pour démarrer la session.
+									</p>
+									<div
+										class="countdown-display hidden"
+										id="countdownText"
+										>3</div
+									>
+									<button
+										type="button"
+										class="btn btn-primary"
+										id="btnStartGame">
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true">
+											<polygon points="5 3 19 12 5 21 5 3"></polygon>
+										</svg>
+										Lancer l'entraînement
+									</button>
+								</div>
+							</div>
+
+							<div class="arena-bottom-bar">
+								<span class="instruction-text"
+									>Raccourcis : <kbd>Espace</kbd> pour relancer,
+									<kbd>Échap</kbd> pour interrompre.</span
+								>
+								<button
+									type="button"
+									class="btn btn-secondary"
+									id="btnRestartGame">
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true">
+										<polyline points="1 4 1 10 7 10"></polyline>
+										<path
+											d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+									</svg>
+									Recommencer
+								</button>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- ========================================== -->
+				<!-- VIEW 2: TÉLÉMÉTRIE & BILAN POST-SESSION     -->
+				<!-- ========================================== -->
+				<section
+					class="view-section"
+					id="viewResults"
+					aria-labelledby="tabResults"
+					role="tabpanel">
+					<h2 class="sr-only" id="headingResults"
+						>Bilan biomécanique et télémétrie détaillée</h2
+					>
+
+					<div class="results-container">
+						<!-- Summary Banner -->
+						<div class="results-header-banner">
+							<div class="results-main-score">
+								<span class="score-badge-label"
+									>Performance Globale • Mode
+									<span id="resModeBadge">GRIDSHOT</span></span
+								>
+								<div class="score-big-number" id="resScore">0</div>
+							</div>
+							<div class="header-controls">
+								<button
+									type="button"
+									class="btn btn-primary"
+									id="btnPlayAgain">
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true">
+										<polygon points="5 3 19 12 5 21 5 3"></polygon>
+									</svg>
+									Rejouer
+								</button>
+								<button
+									type="button"
+									class="btn btn-secondary"
+									id="btnExportReport">
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true">
+										<path
+											d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+										<polyline points="7 10 12 15 17 10"></polyline>
+										<line x1="12" y1="15" x2="12" y2="3"></line>
+									</svg>
+									Exporter (JSON)
+								</button>
+							</div>
+						</div>
+
+						<!-- Bento Grid Metrics Cards -->
+						<div class="bento-grid">
+							<!-- Distance parcourue en pixels -->
+							<div class="bento-card accent-cyan">
+								<div class="bento-title">
+									Distance en pixels
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true">
+										<path d="M4 17 17 4"></path>
+										<path d="M7 4h10a3 3 0 0 1 3 3v10"></path>
+										<path d="M4 7v10a3 3 0 0 0 3 3h10"></path>
+									</svg>
+								</div>
+								<div class="bento-stat" id="resDistancePx">0 px</div>
+								<div class="bento-subtext"
+									>1 pixel parcouru = 1 pixel comptabilisé</div
+								>
+							</div>
+
+							<!-- Vitesse Moyenne -->
+							<div class="bento-card accent-yellow">
+								<div class="bento-title">
+									Vitesse Moyenne
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true">
+										<circle cx="12" cy="12" r="10"></circle>
+										<polyline points="12 6 12 12 16 14"></polyline>
+									</svg>
+								</div>
+								<div class="bento-stat" id="resAvgSpeed">0 px/s</div>
+								<div class="bento-subtext"
+									>Pic max : <span id="resMaxSpeed">0 px/s</span></div
+								>
+							</div>
+
+							<!-- Précision de Tir -->
+							<div class="bento-card accent-green">
+								<div class="bento-title">
+									Précision globale
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true">
+										<circle cx="12" cy="12" r="10"></circle>
+										<circle cx="12" cy="12" r="3"></circle>
+									</svg>
+								</div>
+								<div class="bento-stat" id="resAccuracy">0%</div>
+								<div class="bento-subtext"
+									><span id="resAccuracyDetailLabel">Impacts</span> :
+									<span id="resHits">0 / 0</span></div
+								>
+							</div>
+
+							<!-- Plein Centre (Bullseyes) -->
+							<div class="bento-card accent-pink">
+								<div class="bento-title">
+									Plein Centre (Bullseyes)
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true">
+										<polygon
+											points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+									</svg>
+								</div>
+								<div class="bento-stat" id="resBullseyes">0%</div>
+								<div class="bento-subtext"
+									>Dans le rayon cœur (35% centre)</div
+								>
+							</div>
+
+							<!-- Temps de Réaction -->
+							<div class="bento-card accent-purple">
+								<div class="bento-title">
+									Temps de Réaction
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true">
+										<polygon
+											points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+									</svg>
+								</div>
+								<div class="bento-stat" id="resReactionTime">0 ms</div>
+								<div class="bento-subtext"
+									>Meilleur réflexe :
+									<span id="resBestReaction">0 ms</span></div
+								>
+							</div>
+
+							<!-- Fluidité / Efficacité de Trajectoire -->
+							<div class="bento-card accent-cyan">
+								<div class="bento-title">
+									Indice de Ligne Droite
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true">
+										<line x1="5" y1="12" x2="19" y2="12"></line>
+									</svg>
+								</div>
+								<div class="bento-stat" id="resSmoothness">0%</div>
+								<div class="bento-subtext"
+									>Ratio distance directe / chemin réel</div
+								>
+							</div>
+
+							<!-- Cadence (Kills / s) -->
+							<div class="bento-card accent-yellow">
+								<div class="bento-title">
+									Cadence de Tir
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true">
+										<path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+									</svg>
+								</div>
+								<div class="bento-stat" id="resKps">0 /s</div>
+								<div class="bento-subtext"
+									>Cibles abattues par seconde</div
+								>
+							</div>
+						</div>
+
+						<section
+							class="aim-diagnostic card"
+							id="aimDiagnostic"
+							aria-labelledby="aimDiagnosticTitle"
+							data-diagnostic-state="unavailable">
+							<div class="card-header aim-diagnostic-header">
+								<span class="card-title" id="aimDiagnosticTitle">
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true">
+										<path d="M3 17l5-5 4 4 8-9"></path>
+										<path d="M14 7h6v6"></path>
+									</svg>
+									Diagnostic du geste
+								</span>
+								<span class="aim-confidence" data-aim-confidence
+									>Pas encore analysé</span
+								>
+							</div>
+							<div class="aim-diagnostic-grid">
+								<div class="aim-metric"
+									><span>Profondeur</span
+									><strong data-aim-field="depth">—</strong></div
+								>
+								<div class="aim-metric"
+									><span>Direction latérale</span
+									><strong data-aim-field="lateral">—</strong></div
+								>
+								<div class="aim-metric"
+									><span>Hésitation</span
+									><strong data-aim-field="hesitation">—</strong></div
+								>
+								<div class="aim-metric"
+									><span>Corrections</span
+									><strong data-aim-field="corrections">—</strong></div
+								>
+								<div class="aim-metric"
+									><span>Départ du geste</span
+									><strong data-aim-field="initialDelay"
+										>—</strong
+									></div
+								>
+								<div class="aim-metric"
+									><span>Stabilisation</span
+									><strong data-aim-field="settling">—</strong></div
+								>
+								<div class="aim-metric"
+									><span>Première impulsion</span
+									><strong data-aim-field="firstMove">—</strong></div
+								>
+								<div class="aim-metric"
+									><span>Dépassements</span
+									><strong data-aim-field="overshoot">—</strong></div
+								>
+								<div class="aim-metric"
+									><span>Régularité du rythme</span
+									><strong data-aim-field="rhythm">—</strong></div
+								>
+							</div>
+							<ul class="aim-insights" data-aim-insights>
+								<li class="aim-insight"
+									>Les observations apparaîtront après une session de
+									tir.</li
+								>
+							</ul>
+							<p class="aim-diagnostic-note"
+								>Ces observations décrivent le geste. Elles ne prouvent
+								pas qu’un réglage système ou matériel en est la
+								cause.</p
+							>
+						</section>
+
+						<!-- Replay & Visualizer Maps -->
+						<div class="visualizer-container">
+							<div class="viz-box">
+								<div class="viz-title">
+									<div class="viz-title-copy">
+										<span>Tracé du Mouvement de Souris</span>
+										<span class="label-hint"
+											>Cyan = Calme • Rose = Flick rapide</span
+										>
+									</div>
+									<button
+										type="button"
+										class="btn btn-icon-only btn-viz-expand"
+										id="btnExpandPath"
+										aria-label="Afficher le tracé en grand"
+										title="Afficher en grand"
+										disabled>
+										<svg
+											viewBox="0 0 24 24"
+											fill="none"
+											stroke="currentColor"
+											stroke-width="2"
+											stroke-linecap="round"
+											stroke-linejoin="round"
+											aria-hidden="true">
+											<polyline points="15 3 21 3 21 9"></polyline>
+											<line x1="14" y1="10" x2="21" y2="3"></line>
+											<polyline points="9 21 3 21 3 15"></polyline>
+											<line x1="10" y1="14" x2="3" y2="21"></line>
+										</svg>
+									</button>
+								</div>
+								<canvas
+									id="canvasPathReplay"
+									class="viz-canvas"></canvas>
+							</div>
+
+							<div class="viz-box">
+								<div class="viz-title">
+									Dispersion & Groupement au Centre
+									<span class="label-hint"
+										>Cyan = Centre • Blanc = Touché • Rouge =
+										Raté</span
+									>
+								</div>
+								<canvas
+									id="canvasDispersion"
+									class="viz-canvas"></canvas>
+							</div>
+						</div>
+					</div>
+				</section>
+
+				<!-- ========================================== -->
+				<!-- VIEW 3: PERSONNALISATION VISEUR & AUDIO     -->
+				<!-- ========================================== -->
+				<section
+					class="view-section"
+					id="viewSettings"
+					aria-labelledby="tabSettings"
+					role="tabpanel">
+					<h2 class="sr-only" id="headingSettings"
+						>Personnalisation du réticule et du son</h2
+					>
+
+					<div class="settings-grid">
+						<!-- Crosshair Customizer Card -->
+						<div class="card">
+							<div class="card-header">
+								<span class="card-title">
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true">
+										<circle cx="12" cy="12" r="10"></circle>
+										<line x1="22" y1="12" x2="18" y2="12"></line>
+										<line x1="6" y1="12" x2="2" y2="12"></line>
+										<line x1="12" y1="6" x2="12" y2="2"></line>
+										<line x1="12" y1="22" x2="12" y2="18"></line>
+									</svg>
+									Réticule / Viseur
+								</span>
+							</div>
+
+							<div class="form-group">
+								<label for="selectCrossStyle" class="form-label"
+									>Style du réticule</label
+								>
+								<select id="selectCrossStyle" class="form-select">
+									<option value="cross">Croix classique (FPS)</option>
+									<option value="dot">Point central (Dot)</option>
+									<option value="circle">Cercle creux</option>
+									<option value="circle-dot">Cercle + Point</option>
+								</select>
+							</div>
+
+							<div class="form-group">
+								<label for="inputCrossColor" class="form-label"
+									>Couleur</label
+								>
+								<input
+									type="color"
+									id="inputCrossColor"
+									class="form-input"
+									value="#00f0ff" />
+							</div>
+
+							<div class="form-group">
+								<label for="inputCrossSize" class="form-label">
+									Taille du viseur
+									<span class="label-hint" id="valCrossSize"
+										>14px</span
+									>
+								</label>
+								<input
+									type="range"
+									id="inputCrossSize"
+									class="form-range"
+									min="6"
+									max="30"
+									value="14" />
+							</div>
+
+							<div class="crosshair-preview-box">
+								<canvas
+									id="crosshairPreviewCanvas"
+									width="200"
+									height="120"></canvas>
+							</div>
+						</div>
+
+						<!-- Audio & Feedback Card -->
+						<div class="card">
+							<div class="card-header">
+								<span class="card-title">
+									<svg
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="2"
+										aria-hidden="true">
+										<polygon
+											points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+										<path
+											d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+									</svg>
+									Synthétiseur Audio Local
+								</span>
+							</div>
+
+							<div class="form-group">
+								<label for="inputSoundVol" class="form-label"
+									>Volume sonore</label
+								>
+								<input
+									type="range"
+									id="inputSoundVol"
+									class="form-range"
+									min="0"
+									max="100"
+									value="50" />
+							</div>
+
+							<p class="instruction-text audio-info-text">
+								Les effets sonores sont générés en direct par le
+								navigateur via l'API Web Audio (aucun fichier externe
+								téléchargé). La latence dépend du navigateur, du système
+								et du périphérique audio utilisés.
+							</p>
+						</div>
+
+						<div class="card settings-card-wide">
+							<div class="card-header">
+								<span class="card-title">Thème visuel</span>
+							</div>
+							<div class="form-group">
+								<label for="selectTheme" class="form-label"
+									>Palette de l’interface et des cibles</label
+								>
+								<select id="selectTheme" class="form-select">
+									<option value="neon">Neon Arena</option>
+									<option value="tactical">Tactical Amber</option>
+									<option value="light">Focus clair</option>
+								</select>
+							</div>
+							<p class="instruction-text"
+								>Le thème modifie uniquement les tokens visuels ; la
+								disposition et les règles de jeu restent identiques.</p
+							>
+						</div>
+					</div>
+				</section>
+
+				<!-- ========================================== -->
+				<!-- VIEW 4: HISTORIQUE DES SESSIONS             -->
+				<!-- ========================================== -->
+				<section
+					class="view-section"
+					id="viewHistory"
+					aria-labelledby="tabHistory"
+					role="tabpanel">
+					<h2 class="sr-only" id="headingHistory"
+						>Historique et progression des scores</h2
+					>
+
+					<section
+						class="card progress-dashboard"
+						aria-labelledby="progressHeading">
+						<div class="card-header progress-header">
+							<div>
+								<h3 class="card-title" id="progressHeading"
+									>Progression par mode</h3
+								>
+								<p class="progress-summary" id="progressSummary"
+									>Trois parties comparables sont nécessaires pour
+									dégager une première tendance.</p
+								>
+							</div>
+						</div>
+						<div
+							class="progress-grid"
+							id="progressGrid"
+							aria-live="polite"></div>
+						<div class="progress-feedback">
+							<h3>Retours d’entraînement</h3>
+							<ul id="progressInsights">
+								<li class="insight-pending"
+									>Continue quelques parties dans un même mode pour
+									commencer l’analyse.</li
+								>
+							</ul>
+						</div>
+					</section>
+
+					<div class="card">
+						<div class="card-header">
+							<span class="card-title">
+								<svg
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="2"
+									aria-hidden="true">
+									<polyline points="1 4 1 10 7 10"></polyline>
+									<path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+								</svg>
+								Historique de vos entraînements
+							</span>
+							<button
+								type="button"
+								class="btn btn-secondary"
+								id="btnClearHistory"
+								>Effacer l'historique</button
+							>
+						</div>
+
+						<div class="table-responsive">
+							<table class="data-table">
+								<thead>
+									<tr>
+										<th scope="col">Date</th>
+										<th scope="col">Mode</th>
+										<th scope="col">Profil</th>
+										<th scope="col">Score</th>
+										<th scope="col">Précision</th>
+										<th scope="col">Distance</th>
+										<th scope="col">Vitesse moy.</th>
+										<th scope="col">Réflexe</th>
+										<th scope="col">Ligne Droite</th>
+										<th scope="col">Geste</th>
+										<th scope="col">Hésitation</th>
+									</tr>
+								</thead>
+								<tbody id="historyTableBody">
+									<!-- Injected via JavaScript -->
+								</tbody>
+							</table>
+						</div>
+					</div>
+				</section>
+			</main>
+
+			<!-- Footer -->
+			<footer class="site-footer">
+				<div
+					>MouseAim Pro — Entraînement de visée & Télémétrie Souris 100%
+					Autonome</div
+				>
+				<div class="footer-links">
+					<span class="footer-link">Version 1.0 (Zero CDN)</span>
+				</div>
+			</footer>
+			<!-- Dynamic Fullscreen & Window Dimension Toast Notification -->
+			<div
+				class="fullscreen-toast"
+				id="fullscreenToast"
+				role="status"
+				aria-live="polite">
+				<svg
+					viewBox="0 0 24 24"
+					fill="none"
+					stroke="currentColor"
+					stroke-width="2"
+					stroke-linecap="round"
+					stroke-linejoin="round"
+					width="18"
+					height="18"
+					aria-hidden="true">
+					<rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+					<line x1="8" y1="21" x2="16" y2="21"></line>
+					<line x1="12" y1="17" x2="12" y2="21"></line>
+				</svg>
+				<span id="fullscreenToastMessage">Fenêtre : 1920 × 1080 px</span>
+			</div>
+
+			<div
+				class="graph-modal"
+				id="pathGraphModal"
+				role="dialog"
+				aria-modal="true"
+				aria-labelledby="pathGraphModalTitle"
+				hidden>
+				<div class="graph-modal-backdrop" id="pathGraphModalBackdrop"></div>
+				<section
+					class="graph-modal-panel"
+					id="pathGraphModalPanel"
+					tabindex="-1">
+					<header class="graph-modal-header">
+						<div>
+							<h2 id="pathGraphModalTitle"
+								>Tracé du Mouvement de Souris</h2
+							>
+							<p class="label-hint"
+								>Cyan = Calme • Rose = Flick rapide</p
+							>
+						</div>
+						<button
+							type="button"
+							class="btn btn-icon-only graph-modal-close"
+							id="btnClosePathModal"
+							aria-label="Fermer le graphique agrandi"
+							title="Fermer">
+							<svg
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								aria-hidden="true">
+								<line x1="18" y1="6" x2="6" y2="18"></line>
+								<line x1="6" y1="6" x2="18" y2="18"></line>
+							</svg>
+						</button>
+					</header>
+					<canvas
+						id="canvasPathReplayLarge"
+						class="graph-modal-canvas"></canvas>
+				</section>
+			</div>
+		</div>
+
+		<script type="module" src="js/app.js"></script>
+	</body>
+</html>

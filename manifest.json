@@ -1,0 +1,17 @@
+{
+  "name": "MouseAim Pro — Aim Trainer & Télémétrie Souris",
+  "short_name": "MouseAim Pro",
+  "description": "Entraînement à la visée (Aim Trainer) et analyse biomécanique des mouvements de souris en temps réel.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#08090e",
+  "theme_color": "#08090e",
+  "icons": [
+    {
+      "src": "assets/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
